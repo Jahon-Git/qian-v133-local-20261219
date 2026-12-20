@@ -4,8 +4,8 @@
 
 交付文件：`千矢瓦手秒刷v1.3.3_无卡密本地版.sh`
 
-- 大小：4,271,442 字节
-- SHA-256：`d468d5b99d1357b380476c9844a46c62c275ff34736a4073bcad1ea30518e22a`
+- 大小：4,272,122 字节
+- SHA-256：`2bd63ece33a8286badfc5c4fa64da09cc01f4d9d8d78fd780a76a5d06869b39c`
 - 保留原 v1.3.3 `codev-runtime` 引擎作为执行主体，不再使用 v1.3.1 的 `local_loader` 或 `libcosmetics_core.so`。
 - 已跳过 `codev-runtime` 的联网卡密/租约流程，改为直接装载本地 Lua 5.4 字节码载荷。
 

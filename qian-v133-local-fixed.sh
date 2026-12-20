@@ -82,6 +82,18 @@ if [ "$result" -eq 0 ]; then
     printf '%s\n' '开启成功'
 else
     printf '%s\n' '开启失败'
+    printf '%s\n' '--- 最近崩溃日志 ---' >&2
+    if command -v logcat >/dev/null 2>&1; then
+        logcat -b crash -d 2>/dev/null | tail -n 80 >&2
+        logcat -d -t 500 2>/dev/null | grep -E 'Fatal signal|SIGSEGV|backtrace|#0[0-9]|pc [0-9a-f](6,)|DEBUG' | tail -n 50 >&2
+    fi
+    if [ -d /data/tombstones ]; then
+        latest_tombstone=$(ls -t /data/tombstones/tombstone_* 2>/dev/null | head -n 1)
+        if [ -n "$latest_tombstone" ]; then
+            printf '最新 tombstone: %s\n' "$latest_tombstone" >&2
+            grep -E 'signal [0-9]+|Abort message|Cause:|backtrace:|#0[0-9]|pc [0-9a-f]+' "$latest_tombstone" 2>/dev/null | head -n 60 >&2
+        fi
+    fi
 fi
 exit "$result"
 __QIAN_RUNTIME__
